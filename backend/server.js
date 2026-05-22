@@ -20,7 +20,9 @@ app.use(cors({
            "https://food-delievery-app-o7w1.vercel.app",
            "https://food-delievery-app-j5hq.vercel.app",
            "https://food-delievery-app-p3jw.vercel.app",
-           "https://food-delievery-app-p3jw.vercel.app"
+           "https://food-delievery-app-p3jw.vercel.app",
+           "https://food-delievery-app-j5hq-czrd2cnsi.vercel.app"
+        
   ], 
   credentials: true
 }));
