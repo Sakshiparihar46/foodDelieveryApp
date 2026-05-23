@@ -147,6 +147,7 @@ If you encounter any issues or have questions:
 1. Check the [Documentation](https://github.com/Sakshiparihar46/foodDelieveryApp/wiki)
 2. Open an [Issue](https://github.com/Sakshiparihar46/foodDelieveryApp/issues)
 3. Contact the project maintainers
+4. live link: ([https://food-delievery-app-cmfj.vercel.app)
 
 ## 🙏 Acknowledgments
 
