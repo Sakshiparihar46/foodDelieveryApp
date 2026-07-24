@@ -149,6 +149,16 @@ If you encounter any issues or have questions:
 3. Contact the project maintainers
 4. live link: ([https://food-delievery-app-cmfj.vercel.app)
 
+## screenshot
+<img width="1366" height="768" alt="Screenshot (2654)" src="https://github.com/user-attachments/assets/af285a28-288d-478b-a197-bd38937eef53" />
+<img width="1366" height="768" alt="Screenshot (2656)" src="https://github.com/user-attachments/assets/e6aca8da-a33b-460c-a4dc-551f17c65977" />
+<img width="1366" height="768" alt="Screenshot (2659)" src="https://github.com/user-attachments/assets/625c62e8-bc90-485a-a814-033a4f407e8b" />
+<img width="1366" height="768" alt="Screenshot (2660)" src="https://github.com/user-attachments/assets/5d47dbe6-4197-44e3-b0c9-29f60fc272b6" />
+<img width="1366" height="768" alt="Screenshot (2662)" src="https://github.com/user-attachments/assets/9f7aa82f-fbaa-48ac-b7b4-225fce1314f1" />
+<img width="1366" height="768" alt="Screenshot (2664)" src="https://github.com/user-attachments/assets/6fe13046-ccb6-4509-94f7-af8cb1232623" />
+
+
+
 ## 🙏 Acknowledgments
 
 - Thanks to all contributors and users
