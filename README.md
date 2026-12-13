@@ -13,52 +13,31 @@ A modern, responsive web application for ordering food online with an intuitive 
 - **Responsive Design** - Works perfectly on desktop, tablet, and mobile devices
 - **Search & Filter** - Find restaurants and dishes by cuisine, rating, and more
 
-## 🛠️ Tech Stack
+## Local development
 
-- **Frontend**: JavaScript (78.1%)
-- **Styling**: CSS (21.1%)
-- **Markup**: HTML (0.8%)
-- **Architecture**: Responsive Web Design
+Use Node.js 24, npm and Docker Desktop. Run these commands from the repository root on a fresh clone.
 
-## 📦 Project Structure
-
-```
-foodDelieveryApp/
-├── index.html              # Main HTML file
-├── styles/                 # CSS stylesheets
-│   └── style.css
-├── js/                     # JavaScript files
-│   ├── main.js
-│   ├── cart.js
-│   ├── api.js
-│   └── utils.js
-├── images/                 # Image assets
-├── pages/                  # Additional HTML pages
-└── README.md               # Project documentation
+```sh
+npm ci --prefix backend
+npm ci --prefix frontend
+npm ci --prefix admin
+cp -n backend/.env.example backend/.env
+docker compose up -d --wait mongo
 ```
 
-## 🚀 Getting Started
+Fill in the private values in `backend/.env`. Generate a local JWT secret with `openssl rand -hex 32`. Use a Stripe test secret and development Cloudinary credentials. Keep the local MongoDB URL from the template. Each developer has a separate database in a Docker volume on their computer.
 
-### Prerequisites
+Start the three processes in separate terminals from the repository root.
 
-- A modern web browser (Chrome, Firefox, Safari, or Edge)
-- Basic knowledge of HTML, CSS, and JavaScript (for development)
+| Service | Command | Address |
+| --- | --- | --- |
+| Express API | `npm run server --prefix backend` | http://127.0.0.1:3000 |
+| Customer app | `npm run dev --prefix frontend` | http://localhost:5173 |
+| Admin | `npm run dev --prefix admin` | http://localhost:5174/list |
 
-### Installation
+A fresh database starts empty. Add dishes at http://localhost:5174/add. Image uploads use the configured Cloudinary account. Local checkout returns to the customer app via `FRONTEND_URL`.
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Sakshiparihar46/foodDelieveryApp.git
-   ```
-
-2. **Navigate to the project directory**
-   ```bash
-   cd foodDelieveryApp
-   ```
-
-3. **Open the application**
-   - Simply open `index.html` in your web browser, or
-   - Use a live server extension (e.g., Live Server for VS Code)
+For later sessions, start Docker Desktop, run `docker compose up -d --wait mongo` and start the three processes. Stop them with Ctrl+C in each terminal and run `docker compose stop mongo` to stop the database and keep the data.
 
 ## 💻 Usage
 
@@ -90,11 +69,7 @@ foodDelieveryApp/
 
 ## 🔧 Configuration
 
-To customize the app:
-
-1. **Update Restaurant Data** - Modify the restaurant list in your JavaScript files
-2. **Adjust Styling** - Edit CSS files to change colors, fonts, and layouts
-3. **Customize Content** - Update text and images in HTML files
+The customer and admin dev servers use the local API. Production builds default to the hosted API. To override the endpoint, set `VITE_API_URL` in the relevant app’s `.env.local` before starting or building it. Vite exposes these values to browsers. Keep all secrets in the backend.
 
 ## 📱 Browser Support
 

@@ -3,7 +3,7 @@ import { assets } from '../../assets/assets';
 import './foodItem.css'
 import { StoreContext } from '../../context/context';
 function FoodItem({id,name,price,description,image}){
-  const {cartItems,addToCart,removeFromCart,url}=useContext(StoreContext);
+  const {cartItems,addToCart,removeFromCart}=useContext(StoreContext);
   return (
     <div className='food-item'>
       <div className="food-item-img-container">

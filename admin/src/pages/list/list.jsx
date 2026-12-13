@@ -4,23 +4,25 @@ import axios from 'axios'
 import { toast } from 'react-toastify';
 function List({url}) {
   const [list,setList]=useState([]);
-  const fetchList=async()=>{
-    const response=await axios.get(`${url}/api/food/list`);
-    
-    if(response.data.success){
-      setList(response.data.data);
-    }else{
-      toast.error("Error");
-    }
-  }
+  const [refresh, setRefresh] = useState(0);
 
-  useEffect(()=>{
-    fetchList();
-  },[])
+  useEffect(() => {
+    let active = true;
+    axios.get(url + "/api/food/list")
+      .then(({ data }) => {
+        if (!active) return;
+        if (data.success) setList(data.data);
+        else toast.error("Could not load list");
+      })
+      .catch(() => {
+        if (active) toast.error("Could not load list");
+      });
+    return () => { active = false; };
+  }, [url, refresh]);
 
   const removeFood=async(foodId)=>{
     const response=await axios.post(`${url}/api/food/remove`,{id:foodId});
-    await fetchList();
+    setRefresh(value => value + 1);
     if(response.data.success){
       toast.success(response.data.message);
     }else{

@@ -9,18 +9,17 @@ function MyOrders() {
   const {url,token}=useContext(StoreContext);
   const [data,setData]=useState([]);
 
-  const fetchOrders=async()=>{
-    const response=await axios.post(url+"/api/order/userorders",{},{headers:{token}});
-    setData(response.data.data);
-    console.log(response.data.data);
-    
-  }
+  const [refresh, setRefresh] = useState(0);
 
-  useEffect(()=>{
-    if(token){
-      fetchOrders();
-    }
-  },[token])
+  useEffect(() => {
+    if (!token) return;
+    let active = true;
+    axios.post(url + "/api/order/userorders", {}, { headers: { token } })
+      .then(({ data }) => {
+        if (active && data.success) setData(data.data);
+      });
+    return () => { active = false; };
+  }, [token, url, refresh]);
   return (
 
     <div className='my-orders'>
@@ -42,7 +41,7 @@ function MyOrders() {
             <p>${order.amount}.00</p>
             <p>Items:{order.items.length}</p>
             <p><span>&#x25cf;</span><b> {order.status}</b></p>
-            <button onClick={fetchOrders}>
+            <button onClick={() => setRefresh(value => value + 1)}>
               Track order
             </button>
             

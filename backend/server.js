@@ -16,17 +16,19 @@ const port = process.env.PORT || 3000;
 app.use(express.json());// parse application/json
 app.use(express.urlencoded({ extended: true }));
 app.use(cors({
-  origin:[ "https://food-delievery-app-cmfj.vercel.app",
-           "https://food-delievery-app-o7w1.vercel.app",
-           "https://food-delievery-app-j5hq.vercel.app",
-           "https://food-delievery-app-p3jw.vercel.app",
-        
-  ], 
+  origin: [
+    process.env.FRONTEND_URL,
+    process.env.ADMIN_URL,
+    "https://food-delievery-app-cmfj.vercel.app",
+    "https://food-delievery-app-o7w1.vercel.app",
+    "https://food-delievery-app-j5hq.vercel.app",
+    "https://food-delievery-app-p3jw.vercel.app",
+  ].filter(Boolean),
   credentials: true
 }));
 
 //db connection
-connectDB();
+await connectDB();
 
 //api endpoints
 app.use("/api/food",foodRouter);
@@ -37,7 +39,7 @@ app.use("/api/order",orderRouter);
 app.get("/",(req,res)=>{
     res.send("hello user");
 });
-app.listen(port,()=>{
-    console.log(`server is listening on port${port}`);
+app.listen(port, process.env.HOST, ()=>{
+    console.log(`server is listening on port ${port}`);
 });
 
