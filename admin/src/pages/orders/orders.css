@@ -1,43 +1,182 @@
-.order-item{
-    display:grid;
-    grid-template-columns:0.5fr 2fr 1fr 1fr 1fr;
-    align-items:start;
-    gap:30px;
-    border:1px solid tomato;
-    padding:20px;
-    margin:30px 0px;
-    font-size:14px;
-    color:#505050;
+.orders-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
 }
-.order-item-food,.order-item-name{
-    font-weight:600;
 
+.orders-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-.order-item-name{
-    margin-top:30px;
-    margin-bottom:5px;
+
+.orders-search {
+  min-width: 240px;
+  padding: 9px 12px;
+  border: 1px solid #d6cecb;
+  border-radius: 6px;
+  font-size: 13px;
+  outline: none;
 }
-.order-item-address{
-    margin-bottom:10px;
+
+.orders-search:focus {
+  border-color: tomato;
 }
-.order-item select{
-    background-color:#ffe8e4;
-    border:1px solid tomato;
-    width:max(10vw,120);
-    padding:10px;
-    outline:none;
+
+.orders-controls select {
+  padding: 9px 12px;
+  border: 1px solid #d6cecb;
+  border-radius: 6px;
+  background: white;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
 }
-@media (max-width:1000px){
-    .order-item{
-        font-size:12px;
-        grid-template-columns:0.5fr 2fr 1fr;
-        padding:15px 8px;
-    }
-    .order-item select{
-        padding:5px;
-        font-size:12px;
-    }
-    .order-item img{
-        width:40px;
-    }
+
+.orders-filter-pills {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.orders-filter-pills button {
+  padding: 8px 14px;
+  border: 1px solid #d6cecb;
+  border-radius: 6px;
+  background: white;
+  color: #505050;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.orders-filter-pills button.active {
+  background: #ffe8e4;
+  border-color: tomato;
+  color: tomato;
+}
+
+.orders-filter-pills button.reset-link {
+  border: none;
+  background: none;
+  color: tomato;
+  text-decoration: underline;
+}
+
+.orders-empty-admin {
+  margin-top: 28px;
+  padding: 32px;
+  border: 1px dashed #d6cecb;
+  text-align: center;
+  color: #777;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.orders-empty-admin button {
+  padding: 8px 16px;
+  border: 1px solid tomato;
+  background: #ffe8e4;
+  color: tomato;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.order-item {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr;
+  align-items: start;
+  gap: 30px;
+  border: 1px solid tomato;
+  padding: 20px;
+  margin: 24px 0;
+  font-size: 14px;
+  color: #505050;
+}
+
+.order-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.order-ref-tag {
+  font-weight: 700;
+  color: #222;
+}
+
+.order-pay-tag {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.order-pay-tag.paid {
+  background: #e8f7ee;
+  color: #166534;
+}
+
+.order-pay-tag.cod {
+  background: #fff7e6;
+  color: #9a5b00;
+}
+
+.order-pay-tag.unpaid {
+  background: #fff1ef;
+  color: #b42318;
+}
+
+.order-date-tag {
+  color: #888;
+}
+
+.order-item-food,
+.order-item-name {
+  font-weight: 600;
+}
+
+.order-item-name {
+  margin-top: 16px;
+  margin-bottom: 5px;
+}
+
+.order-item-address {
+  margin-bottom: 10px;
+}
+
+.order-item select {
+  background-color: #ffe8e4;
+  border: 1px solid tomato;
+  width: max(10vw, 130px);
+  padding: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+@media (max-width: 1000px) {
+  .orders-search {
+    min-width: 100%;
+  }
+  .order-item {
+    font-size: 12px;
+    grid-template-columns: 0.5fr 2fr 1fr;
+    padding: 15px 8px;
+  }
+  .order-item select {
+    padding: 5px;
+    font-size: 12px;
+  }
+  .order-item img {
+    width: 40px;
+  }
 }

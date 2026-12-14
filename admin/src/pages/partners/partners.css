@@ -1,0 +1,129 @@
+.partners-page {
+  width: 70%;
+  margin-left: max(5vw, 25px);
+  margin-top: 50px;
+  color: #505050;
+  font-size: 14px;
+}
+
+.partners-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.partners-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.partners-filters button {
+  padding: 8px 14px;
+  border: 1px solid #d6cecb;
+  border-radius: 6px;
+  background: white;
+  color: #505050;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.partners-filters button.active {
+  background: #ffe8e4;
+  border-color: tomato;
+  color: tomato;
+}
+
+.partners-empty {
+  margin-top: 28px;
+  padding: 28px;
+  border: 1px dashed #d6cecb;
+  text-align: center;
+  color: #777;
+}
+
+.partner-row {
+  display: grid;
+  grid-template-columns: 0.7fr 2fr 1.4fr 1fr 1fr 0.4fr;
+  align-items: start;
+  gap: 20px;
+  border: 1px solid tomato;
+  padding: 20px;
+  margin: 22px 0;
+  font-size: 14px;
+  color: #505050;
+}
+
+.partner-type-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+  background: #ffe8e4;
+  color: tomato;
+}
+
+.partner-ref {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #333;
+}
+
+.partner-name {
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 6px;
+}
+
+.partner-meta {
+  color: #666;
+  line-height: 1.5;
+}
+
+.partner-tags {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.partner-tags span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f5f2ef;
+  font-size: 12px;
+}
+
+.partner-row select {
+  background-color: #ffe8e4;
+  border: 1px solid tomato;
+  padding: 9px;
+  outline: none;
+  cursor: pointer;
+}
+
+.partner-remove {
+  background: none;
+  border: none;
+  color: #a33;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px;
+}
+
+@media (max-width: 1000px) {
+  .partners-page {
+    width: 88%;
+  }
+  .partner-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 15px;
+  }
+}

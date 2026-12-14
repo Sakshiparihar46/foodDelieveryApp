@@ -1,6 +1,6 @@
 .list-table-format{
     display: grid;
-    grid-template-columns:0.5fr 2fr 1fr 1fr 0.5fr ;
+    grid-template-columns: 0.5fr 1.8fr 1fr 0.8fr 1fr 0.5fr;
     align-items: center;
     gap: 10px;
     padding: 12px 15px;
@@ -10,19 +10,41 @@
 
 .list-table-format.title{
     background-color: #f9f9f9;
-
 }
 
 .list-table-format img{
-     width:70px;
+     width: 70px;
 }
 
-@media(max-width:600px){
+.avail-pill {
+    justify-self: start;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.avail-pill.on {
+    background: #e8f7ee;
+    border-color: #b7e4c7;
+    color: #166534;
+}
+
+.avail-pill.off {
+    background: #fff1ef;
+    border-color: #f5c2ba;
+    color: #b42318;
+}
+
+@media(max-width:750px){
     .list-table-format{
-        grid-template-columns: 1fr 3fr 1fr;
-        gap: 15px;
+        grid-template-columns: 0.8fr 2fr 1fr 0.4fr;
+        gap: 12px;
     }
     .list-table-format.title{
-        display:none ;
+        display: none;
     }
 }

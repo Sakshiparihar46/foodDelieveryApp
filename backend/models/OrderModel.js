@@ -28,6 +28,11 @@ const orderSchema=new mongoose.Schema({
     payment:{
         type:Boolean,
         default:false
+    },
+    paymentMethod:{
+        type:String,
+        enum:["online","cod"],
+        default:"online"
     }
 })
 

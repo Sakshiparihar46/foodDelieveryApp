@@ -5,27 +5,147 @@
 .partner-link:hover, .bag:hover { text-decoration: underline; text-underline-offset: 6px; }
 .bag, .sign-button { display: inline-flex; align-items: center; gap: 8px; }
 .bag b { border-radius: 14px; padding: 2px 7px; background: white; color: var(--accent); font-size: 12px; }
-.sign-button { border-radius: 14px; padding: 15px 29px; color: white; background: #211c1b; font-weight: 750; }
-.sign-button:hover { background: #3c302e; }
-.sign-button span { max-width: 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sign-button { border-radius: 9999px; padding: 13px 26px; color: white; background: #211c1b; font-weight: 750; transition: background .15s ease, transform .15s ease; }
+.sign-button:hover { background: #3c302e; transform: translateY(-1px); }
+
 .profile { position: relative; }
-.profile-menu { position: absolute; right: 0; top: calc(100% + 8px); display: grid; padding: 8px; width: 220px; background: white; border-radius: 15px; box-shadow: 0 12px 40px #32120926; color: var(--ink); }
-.profile-menu > * { text-align: left; font-size: 14px; font-weight: 600; padding: 12px; border-radius: 9px; }
-.profile-menu svg { margin-right: 8px; }
-.profile-menu > *:hover { background: #fff2ec; }
+.profile-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px 5px 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(114, 21, 5, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.profile-pill:hover,
+.profile-pill.open {
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(114, 21, 5, 0.28);
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--orange), var(--accent));
+  color: white;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  flex-shrink: 0;
+}
+.profile-avatar.large {
+  width: 42px;
+  height: 42px;
+  font-size: 15px;
+}
+.profile-name {
+  max-width: 110px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: -.01em;
+}
+.profile-chev { color: var(--muted); transition: transform .18s ease; }
+.profile-chev.rotated { transform: rotate(180deg); color: var(--accent); }
+
+.profile-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  display: grid;
+  gap: 2px;
+  padding: 10px;
+  width: 248px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 18px 44px rgba(35, 29, 27, 0.2);
+  color: var(--ink);
+  animation: profileFade .15s ease-out;
+}
+@keyframes profileFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-card-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 8px 10px;
+}
+.profile-card-meta { min-width: 0; display: grid; gap: 2px; }
+.profile-card-meta strong {
+  font-size: 14px;
+  font-weight: 750;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-card-meta small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.profile-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 4px 6px;
+}
+
+.profile-menu > a,
+.profile-menu > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 650;
+  padding: 10px 12px;
+  border-radius: 11px;
+  color: var(--ink);
+  transition: background .14s ease, color .14s ease;
+}
+.profile-menu > a:hover,
+.profile-menu > button:hover {
+  background: #fff2ec;
+  color: var(--accent);
+}
+.profile-menu > button.profile-signout:hover {
+  background: #fff1ef;
+  color: #ae260b;
+}
+
 @media(max-width: 700px) {
   .topnav { font-size: 13px; padding-block: 14px; gap: 16px; }
   .brand { font-size: 27px; gap: 6px; }
   .brand svg { width: 31px; height: 31px; padding: 6px; border-radius: 10px; }
-  .bag span, .sign-button span { display: none; }
-  .sign-button { padding: 11px 15px; border-radius: 11px; }
+  .bag span { display: none; }
+  .profile-name { display: none; }
+  .profile-pill { padding: 4px 9px 4px 4px; gap: 5px; }
+  .sign-button { padding: 10px 16px; }
   .bag { position: relative; }
   .bag b { position: absolute; top: -10px; right: -8px; font-size: 10px; padding: 1px 5px; }
 }
 @media(max-width: 450px) {
   .brand { font-size: 24px; }
   .topnav { gap: 12px; font-size: 12px; }
-  .sign-button { padding: 10px 12px; }
+  .sign-button { padding: 9px 14px; }
   .partner-link { max-width: 80px; line-height: 1.2; text-align: center; }
   .brand svg { display: none; }
 }

@@ -23,6 +23,10 @@ const foodSchema=new mongoose.Schema({
     category:{
         type:String,
         required:true
+    },
+    available:{
+        type:Boolean,
+        default:true
     }
 });
 

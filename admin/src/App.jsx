@@ -4,6 +4,7 @@ import {Routes,Route} from 'react-router-dom'
 import Add from './pages/add/add.jsx'
 import List from './pages/list/list.jsx'
 import Orders from './pages/orders/orders.jsx'
+import Partners from './pages/partners/partners.jsx'
 import { ToastContainer } from 'react-toastify';
 function App() {
   const url = import.meta.env.VITE_API_URL || (
@@ -22,6 +23,7 @@ function App() {
           <Route path='/add' element={<Add url={url}/>}/>
           <Route path='/list'element={<List url={url}/>}/>
           <Route path='/orders'element={<Orders url={url}/>}/>
+          <Route path='/partners' element={<Partners url={url}/>}/>
         </Routes>
       </div>
     </div>

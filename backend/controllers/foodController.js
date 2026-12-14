@@ -33,6 +33,7 @@ const addFood = async (req, res) => {
       description: req.body.description,
       price: req.body.price,
       category: req.body.category,
+      available: req.body.available !== "false" && req.body.available !== false,
       image: uploadResult.secure_url,
       imagePublicId: uploadResult.public_id,
     });
@@ -71,4 +72,30 @@ const removeFood = async (req, res) => {
   }
 };
 
-export { addFood, listFood, removeFood };
+// toggle or update food availability
+const updateFoodAvailability = async (req, res) => {
+  const { id, available } = req.body || {};
+  if (!id || typeof available !== "boolean") {
+    return res.status(400).json({ success: false, message: "Food id and availability boolean are required" });
+  }
+  try {
+    const food = await foodModel.findByIdAndUpdate(
+      id,
+      { available },
+      { returnDocument: "after" }
+    );
+    if (!food) {
+      return res.status(404).json({ success: false, message: "Food item not found" });
+    }
+    res.json({
+      success: true,
+      message: available ? "Marked as available" : "Marked as unavailable",
+      data: food,
+    });
+  } catch (err) {
+    console.log(err);
+    res.status(500).json({ success: false, message: "Could not update availability" });
+  }
+};
+
+export { addFood, listFood, removeFood, updateFoodAvailability };

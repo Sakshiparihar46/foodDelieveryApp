@@ -10,7 +10,8 @@ function Add({url}) {
     name:"",
     description:"",
     price:"",
-    category:"Salad"
+    category:"Salad",
+    available:true
   });
 
   const onChangeHandler=(event)=>{
@@ -26,6 +27,7 @@ function Add({url}) {
     formData.append("description",data.description);
     formData.append("price",Number(data.price));
     formData.append("category",data.category);
+    formData.append("available",String(data.available));
     formData.append("image",image);
     const response=await axios.post(`${url}/api/food/add`,formData);
     if(response.data.success){
@@ -33,7 +35,8 @@ function Add({url}) {
     name:"",
     description:"",
     price:"",
-    category:"Salad"
+    category:"Salad",
+    available:true
   })
     setImage(false);
     toast.success(response.data.message);
@@ -78,6 +81,14 @@ function Add({url}) {
             <input onChange={onChangeHandler} value={data.price} type="number" name='price' placeholder='₹200'/>
           </div>
         </div>
+        <label className="add-available">
+          <input
+            type="checkbox"
+            checked={data.available}
+            onChange={(e) => setData(prev => ({ ...prev, available: e.target.checked }))}
+          />
+          <span>Available for ordering right now</span>
+        </label>
         <button type='submit' className='add-btn' >ADD</button>
       </form>
     </div>

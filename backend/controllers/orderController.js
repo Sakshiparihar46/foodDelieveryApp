@@ -8,15 +8,27 @@ const stripe =new Stripe(process.env.STRIPE_SECRET_KEY);
 //placing user Order 
 const placeOrder=async (req,res)=>{
     const frontend_url = process.env.FRONTEND_URL || "https://food-delievery-app-cmfj.vercel.app";
+    const paymentMethod = req.body?.paymentMethod === "cod" ? "cod" : "online";
     try{
         const newOrder=new orderModel({
             userId:req.body.userId,
             items:req.body.items,
             amount:req.body.amount,
-            address:req.body.address
+            address:req.body.address,
+            paymentMethod,
+            payment:false
         })
         await newOrder.save();
         await userModel.findByIdAndUpdate(req.body.userId,{cartData:{}});
+
+        if(paymentMethod==="cod"){
+            return res.json({
+                success:true,
+                cod:true,
+                orderId:newOrder._id,
+                message:"Order placed with Cash on Delivery"
+            });
+        }
 
         const line_items=req.body.items.map((item)=>({
             price_data:{
@@ -97,7 +109,15 @@ try{
 //api for updating order status
 const updateStatus =async(req,res)=>{
 try{
-    await orderModel.findByIdAndUpdate(req.body.orderId,{status:req.body.status});
+    const order = await orderModel.findById(req.body.orderId);
+    if(!order){
+        return res.status(404).json({success:false,message:"order not found"});
+    }
+    const update = { status: req.body.status };
+    if(order.paymentMethod === "cod" && req.body.status === "Delivered"){
+        update.payment = true;
+    }
+    await orderModel.findByIdAndUpdate(req.body.orderId, update);
     res.json({success:true,message:"status updated"})
 }catch(err){
     console.log(err);

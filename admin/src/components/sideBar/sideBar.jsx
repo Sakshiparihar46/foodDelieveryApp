@@ -18,6 +18,10 @@ function SideBar() {
           <img src={assets.order_icon} alt="" />
           <p>Orders</p>
         </NavLink>
+        <NavLink to='/partners' className="sidebar-option">
+          <img src={assets.order_icon} alt="" />
+          <p>Partners</p>
+        </NavLink>
       </div>
       
     </div>

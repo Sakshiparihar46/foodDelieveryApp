@@ -7,6 +7,7 @@ dotenv.config();
 import userRouter from './Routes/userRoute.js';
 import cartRouter from './Routes/cartRoute.js';
 import orderRouter from './Routes/orderRoute.js';
+import partnerRouter from './Routes/partnerRoute.js';
 import { ensureUserIndexes } from './models/userModel.js';
 
 
@@ -37,6 +38,7 @@ app.use("/api/food",foodRouter);
 app.use("/api/user",userRouter);
 app.use("/api/cart",cartRouter);
 app.use("/api/order",orderRouter);
+app.use("/api/partner",partnerRouter);
 
 app.get("/",(req,res)=>{
     res.send("hello user");

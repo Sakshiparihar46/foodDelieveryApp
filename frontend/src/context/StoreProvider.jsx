@@ -14,6 +14,7 @@ export default function StoreProvider({ children }) {
   const [ready, setReady] = useState(false)
   const [token, setToken] = useState(() => localStorage.getItem('token') || '')
   const [address, setAddress] = useState(() => localStorage.getItem('deliveryAddress') || '')
+  const [cartOpen, setCartOpen] = useState(false)
   const [error, setError] = useState('')
 
   function saveAddress(value) {
@@ -65,12 +66,28 @@ export default function StoreProvider({ children }) {
     }
     restore()
     reloadMenu()
-    return () => { active = false }
+    const syncOnVisible = () => {
+      if (!document.hidden) reloadMenu()
+    }
+    window.addEventListener('focus', reloadMenu)
+    document.addEventListener('visibilitychange', syncOnVisible)
+    return () => {
+      active = false
+      window.removeEventListener('focus', reloadMenu)
+      document.removeEventListener('visibilitychange', syncOnVisible)
+    }
   }, [reloadMenu])
 
   const cart = food_list.filter(item => cartItems[item._id] > 0)
   const getTotalcartAmount = () => cart.reduce((sum, item) => sum + item.price * cartItems[item._id], 0)
   async function changeCart(itemId, delta) {
+    if (delta > 0) {
+      const dish = food_list.find(item => item._id === itemId)
+      if (dish && dish.available === false) {
+        setError('This dish is currently unavailable.')
+        return
+      }
+    }
     setCartItems(prev => ({ ...prev, [itemId]: Math.max(0, (prev[itemId] || 0) + delta) }))
     if (!token) return
     try {
@@ -83,11 +100,26 @@ export default function StoreProvider({ children }) {
     }
   }
 
+  async function clearFromCart(itemId) {
+    const previous = cartItems[itemId] || 0
+    if (!previous) return
+    setCartItems(prev => ({ ...prev, [itemId]: 0 }))
+    if (!token) return
+    try {
+      const { data } = await axios.post(url + '/api/cart/remove', { itemId, all: true }, { headers: { token } })
+      if (!data.success) throw new Error()
+    } catch {
+      setCartItems(prev => ({ ...prev, [itemId]: previous }))
+      setError('Could not remove item from your cart. Please try again.')
+    }
+  }
+
   return (
     <StoreContext.Provider value={{
       url, user, token, ready, startSession, logout, setUser, address, saveAddress,
       food_list, menuState, reloadMenu, cartItems, setCartItems, getTotalcartAmount,
-      addToCart: id => changeCart(id, 1), removeFromCart: id => changeCart(id, -1),
+      cartOpen, openCart: () => setCartOpen(true), closeCart: () => setCartOpen(false),
+      addToCart: id => changeCart(id, 1), removeFromCart: id => changeCart(id, -1), clearFromCart,
     }}>
       {children}
       {error && <button className="snack" role="alert" onClick={() => setError('')}>{error} ×</button>}

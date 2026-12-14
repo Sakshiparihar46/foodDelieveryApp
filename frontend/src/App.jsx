@@ -7,6 +7,7 @@ import Cart from './pages/cart/cart'
 import PlaceOrder from './pages/placeOrder/placeOrder'
 import Footer from './components/Footer/footer'
 import CartBar from './components/CartBar/CartBar'
+import CartDrawer from './components/CartDrawer/CartDrawer'
 import LoginPopup from './components/LoginPopup/Loginpopup'
 import Verify from './pages/verify/verify'
 import MyOrders from './pages/myorders/myorders'
@@ -26,20 +27,21 @@ export default function App() {
   return (
     <>
       {authMode && <LoginPopup initialState={authMode} close={() => setAuthMode(null)} />}
-      <Navbar signIn={signIn} signUp={signUp} />
-      <main className={pathname === '/' ? 'home' : 'wrap inner-page'}>
+      <CartDrawer />
+      <Navbar signIn={signIn} />
+      <main className={pathname === '/' || pathname === '/partner' ? 'home' : 'wrap inner-page'}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/order" element={accountPage(<PlaceOrder />)} />
           <Route path="/verify" element={<Verify />} />
           <Route path="/myorders" element={accountPage(<MyOrders />)} />
-          <Route path="/partner" element={<Partners />} />
+          <Route path="/partner" element={<Partners signUp={signUp} />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <CartBar />
-      <Footer signUp={signUp} />
+      <Footer />
     </>
   )
 }
