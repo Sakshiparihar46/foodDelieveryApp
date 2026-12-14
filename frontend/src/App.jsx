@@ -6,6 +6,7 @@ import Home from './pages/home/home'
 import Cart from './pages/cart/cart'
 import PlaceOrder from './pages/placeOrder/placeOrder'
 import Footer from './components/Footer/footer'
+import CartBar from './components/CartBar/CartBar'
 import LoginPopup from './components/LoginPopup/Loginpopup'
 import Verify from './pages/verify/verify'
 import MyOrders from './pages/myorders/myorders'
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      <CartBar />
       <Footer />
     </>
   )

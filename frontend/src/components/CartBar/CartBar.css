@@ -1,0 +1,12 @@
+.cart-bar { position: sticky; bottom: 0; z-index: 4; color: white; background: var(--ink); box-shadow: 0 -6px 24px #21171033; }
+.cart-bar .wrap { display: flex; align-items: center; gap: 14px; padding-block: 12px; }
+.cart-bar p { margin-right: auto; display: grid; line-height: 1.35; }
+.cart-bar b { font-size: 16px; }
+.cart-bar span { font-size: 12px; opacity: .75; }
+.cart-bar a { flex-shrink: 0; padding: 12px 26px; border-radius: 12px; background: var(--orange); font-size: 14px; font-weight: 750; }
+.cart-bar a:hover { background: var(--accent); }
+@media(max-width: 450px) {
+  .cart-bar .wrap { gap: 10px; }
+  .cart-bar b { font-size: 14px; }
+  .cart-bar a { padding: 11px 17px; }
+}

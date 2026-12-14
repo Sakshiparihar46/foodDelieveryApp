@@ -39,7 +39,7 @@ h3 { font-size: 21px; }
 .text-btn:hover { text-decoration: underline; }
 .notice { padding-block: 55px; text-align: center; color: var(--muted); }
 .form-error { color: #ae260b; font-size: 14px; }
-.snack { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; padding: 16px; border-radius: 14px; z-index: 5; width: min(90%, 440px); }
+.snack { position: fixed; bottom: 96px; left: 50%; transform: translateX(-50%); background: var(--ink); color: white; padding: 16px; border-radius: 14px; z-index: 5; width: min(90%, 440px); }
 @media(max-width: 750px) {
   .wrap { width: 91%; }
   .inner-page { padding-block: 30px 60px; }
