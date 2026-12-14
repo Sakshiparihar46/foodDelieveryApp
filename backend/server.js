@@ -8,6 +8,7 @@ import userRouter from './Routes/userRoute.js';
 import cartRouter from './Routes/cartRoute.js';
 import orderRouter from './Routes/orderRoute.js';
 import partnerRouter from './Routes/partnerRoute.js';
+import adminRouter from './Routes/adminRoute.js';
 import { ensureUserIndexes } from './models/userModel.js';
 
 
@@ -39,6 +40,7 @@ app.use("/api/user",userRouter);
 app.use("/api/cart",cartRouter);
 app.use("/api/order",orderRouter);
 app.use("/api/partner",partnerRouter);
+app.use("/api/admin",adminRouter);
 
 app.get("/",(req,res)=>{
     res.send("hello user");

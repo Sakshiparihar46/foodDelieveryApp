@@ -1,0 +1,113 @@
+.admin-login-wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: linear-gradient(160deg, #fff5f1 0%, #fcfcfc 55%, #f7f3f0 100%);
+}
+
+.admin-login-card {
+  width: min(420px, 100%);
+  background: #ffffff;
+  border: 1px solid #eae2dd;
+  border-radius: 20px;
+  padding: 34px 30px;
+  box-shadow: 0 18px 46px rgba(50, 20, 10, 0.1);
+  display: grid;
+  gap: 16px;
+}
+
+.admin-login-logo {
+  width: 120px;
+}
+
+.admin-login-card h1 {
+  font-size: 26px;
+  font-weight: 750;
+  color: #231d1b;
+}
+
+.admin-login-sub {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #716966;
+  margin-top: -8px;
+}
+
+.admin-field {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #231d1b;
+}
+
+.admin-field input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #d6cecb;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+.admin-field input:focus {
+  border-color: tomato;
+}
+
+.admin-pass-row {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d6cecb;
+  border-radius: 10px;
+  padding-right: 8px;
+}
+
+.admin-pass-row:focus-within {
+  border-color: tomato;
+}
+
+.admin-pass-row input {
+  border: none;
+  flex: 1;
+}
+
+.admin-pass-toggle {
+  border: none;
+  background: none;
+  color: tomato;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 8px;
+}
+
+.admin-login-error {
+  font-size: 13px;
+  font-weight: 600;
+  color: #b42318;
+  background: #fff1ef;
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+
+.admin-login-btn {
+  margin-top: 4px;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 16px;
+  background: tomato;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-login-btn:hover:not(:disabled) {
+  background: #d84326;
+}
+
+.admin-login-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

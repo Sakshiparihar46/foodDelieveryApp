@@ -2,11 +2,45 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding:8px 4%;
+    padding: 10px 4%;
 }
 .navbar .logo{
     width: max(10%,80px);
 }
+.navbar-right{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.admin-email-pill{
+    font-size: 12px;
+    font-weight: 600;
+    color: #505050;
+    background: #fff2ec;
+    border: 1px solid #ffd5c7;
+    padding: 6px 12px;
+    border-radius: 9999px;
+}
 .navbar .profile{
-    width: 40px;
+    width: 38px;
+    border-radius: 50%;
+}
+.admin-logout-btn{
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #d6cecb;
+    background: white;
+    color: #231d1b;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+.admin-logout-btn:hover{
+    border-color: tomato;
+    color: tomato;
+}
+@media(max-width:600px){
+    .admin-email-pill{
+        display: none;
+    }
 }
