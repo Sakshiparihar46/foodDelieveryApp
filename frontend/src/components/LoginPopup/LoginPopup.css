@@ -3,12 +3,6 @@
 .sign-dialog form { padding: clamp(22px, 5vw, 36px); }
 .sign-dialog p { text-align: center; font-size: 14px; line-height: 1.6; }
 .sign-dialog .primary { padding-block: 16px; font-size: 16px; }
-.stack .input-group input { border: none; padding: 0; outline: none; }
-.input-group { gap: 12px; }
-.input-group b { font-size: 15px; padding-right: 12px; border-right: 1px solid var(--line); }
-.input-group:focus-within { outline: 2px solid var(--orange); }
-.input-group button { color: var(--muted); }
-.stack label.terms { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
-.stack .terms input { width: auto; margin-top: 3px; }
-.stack input.otp { letter-spacing: .4em; font-size: 20px; }
-.text-btn:disabled { cursor: default; text-decoration: none; }
+.stack label.terms { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; font-size: 13px; color: var(--muted); cursor: pointer; }
+.stack .terms input { width: auto; margin-top: 3px; cursor: pointer; }
+.switch-auth { color: var(--muted); }

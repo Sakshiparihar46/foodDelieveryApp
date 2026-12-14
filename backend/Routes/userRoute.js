@@ -1,9 +1,9 @@
 import express from 'express'
-import { requestOtp, verifyOtp, currentUser } from '../controllers/userController.js'
+import { loginUser, registerUser, currentUser } from '../controllers/userController.js'
 import auth from '../middleware/auth.js'
 
 const router = express.Router()
-router.post('/otp/request', requestOtp)
-router.post('/otp/verify', verifyOtp)
+router.post('/register', registerUser)
+router.post('/login', loginUser)
 router.get('/me', auth, currentUser)
 export default router

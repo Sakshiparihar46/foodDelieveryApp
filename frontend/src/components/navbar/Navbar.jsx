@@ -4,7 +4,7 @@ import { ChevronDown, LogOut, Package, ShoppingBag, UserRound, Utensils } from '
 import { StoreContext } from '../../context/context'
 import './Navbar.css'
 
-export default function Navbar({ signIn }) {
+export default function Navbar({ signIn, signUp }) {
   const { cartItems, user, logout, ready } = useContext(StoreContext)
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
@@ -13,7 +13,7 @@ export default function Navbar({ signIn }) {
     <header className="masthead">
       <nav className="wrap topnav" aria-label="Main">
         <Link className="brand" to="/"><Utensils strokeWidth={2.6} />Tomato.</Link>
-        <Link className="partner-link" to="/partner">Partner with us</Link>
+        <button type="button" className="partner-link" onClick={signUp}>Partner with us</button>
         <Link className="bag" to="/cart" aria-label={'Cart, ' + count + ' items'}>
           <ShoppingBag size={21} /><span>Cart</span>{count > 0 && <b>{count}</b>}
         </Link>
@@ -26,7 +26,7 @@ export default function Navbar({ signIn }) {
             {open && <div className="profile-menu" onClick={() => setOpen(false)}>
               <Link to="/">Order food</Link>
               <Link to="/myorders"><Package size={17} />My orders</Link>
-              <Link to="/partner">Partner with us</Link>
+              <button type="button" onClick={signUp}>Partner with us</button>
               <button onClick={() => { logout(); navigate('/') }}><LogOut size={17} />Sign out</button>
             </div>}
           </div>

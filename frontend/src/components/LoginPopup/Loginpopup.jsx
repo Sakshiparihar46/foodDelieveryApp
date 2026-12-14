@@ -4,92 +4,100 @@ import axios from 'axios'
 import { StoreContext } from '../../context/context'
 import './LoginPopup.css'
 
-export default function LoginPopup({ close }) {
+export default function LoginPopup({ close, initialState = 'Sign in' }) {
   const { url, startSession, cartItems } = useContext(StoreContext)
   const dialog = useRef(null)
-  const [linking, setLinking] = useState(false)
-  const [sent, setSent] = useState(null) // request details once an OTP is on its way
-  const [wait, setWait] = useState(0)
+  const [currState, setCurrState] = useState(initialState)
+  const [data, setData] = useState({ name: '', email: '', password: '' })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+
   useEffect(() => {
     const modal = dialog.current
     modal.showModal()
     return () => modal.close()
   }, [])
-  useEffect(() => {
-    if (!wait) return
-    const timer = setTimeout(() => setWait(wait - 1), 1000)
-    return () => clearTimeout(timer)
-  }, [wait])
 
-  async function send(action) {
+  useEffect(() => {
+    setCurrState(initialState)
+    setError('')
+  }, [initialState])
+
+  function onChangeHandler(event) {
+    const { name, value } = event.target
+    setData(prev => ({ ...prev, [name]: value }))
+  }
+
+  function switchMode(nextState) {
+    setCurrState(nextState)
+    setError('')
+  }
+
+  async function onSubmit(event) {
+    event.preventDefault()
     setBusy(true)
     setError('')
     try {
-      await action()
+      const endpoint = currState === 'Sign in' ? '/api/user/login' : '/api/user/register'
+      const payload = currState === 'Sign in'
+        ? { email: data.email, password: data.password, guestCart: cartItems }
+        : { ...data, guestCart: cartItems }
+      const response = await axios.post(url + endpoint, payload)
+      if (!response.data.success) {
+        setError(response.data.message || 'Please check your details and try again.')
+        return
+      }
+      startSession(response.data)
+      close()
     } catch (err) {
       setError(err.response?.data?.message || 'Unable to connect. Please try again.')
     } finally {
       setBusy(false)
     }
   }
-  async function requestOtp(details) {
-    const { data } = await axios.post(url + '/api/user/otp/request', details)
-    setSent({ ...details, isNewUser: data.isNewUser })
-    setWait(30)
-  }
-  function submit(event) {
-    event.preventDefault()
-    const data = Object.fromEntries(new FormData(event.currentTarget))
-    send(async () => {
-      if (!sent) return requestOtp(data)
-      const response = await axios.post(url + '/api/user/otp/verify', { ...data, phone: sent.phone, guestCart: cartItems })
-      startSession(response.data)
-      close()
-    })
-  }
-  function back(toLinking) {
-    setSent(null)
-    setLinking(toLinking)
-    setError('')
-  }
 
-  const title = sent ? 'Enter OTP' : linking ? 'Link your number' : 'Sign in'
+  const isSignUp = currState === 'Sign Up'
+
   return (
     <dialog ref={dialog} className="sign-dialog" aria-labelledby="login-title"
       onCancel={e => { e.preventDefault(); if (!busy) close() }}
       onClick={e => { if (e.target === dialog.current && !busy) close() }}>
-      <form onSubmit={submit} className="stack" key={sent ? 'code' : 'phone'}>
-        <div className="row"><h2 id="login-title">{title}</h2>
+      <form onSubmit={onSubmit} className="stack">
+        <div className="row">
+          <h2 id="login-title">{currState}</h2>
           <button type="button" disabled={busy} aria-label="Close" onClick={close}><X /></button>
         </div>
         <fieldset className="stack" disabled={busy}>
-          {!sent ? <>
-            {linking && <>
-              <p>Use your previous email and password once to keep your orders and cart.</p>
-              <label>Previous email<input type="email" name="email" required autoComplete="email" /></label>
-              <label>Previous password<input type="password" name="password" required autoComplete="current-password" /></label>
-            </>}
-            <label>Mobile number
-              <span className="input-group"><b>+91</b><input name="phone" type="tel" autoComplete="tel-national" placeholder="10-digit mobile number" required /></span>
+          {isSignUp && (
+            <label>Your name
+              <input name="name" type="text" value={data.name} onChange={onChangeHandler} placeholder="Your name" autoComplete="name" maxLength={80} required />
             </label>
-          </> : <>
-            <p>OTP for +91 {sent.phone}. It is valid for 5 minutes.</p>
-            {sent.isNewUser && <label>Full name<input name="name" autoComplete="name" required maxLength={80} /></label>}
-            <label>6-digit OTP<input className="otp" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="\d{6}" maxLength={6} required autoFocus /></label>
-            {sent.isNewUser && <label className="terms"><input type="checkbox" required />I agree to the terms of use and privacy policy.</label>}
-          </>}
+          )}
+          <label>Your email
+            <input name="email" type="email" value={data.email} onChange={onChangeHandler} placeholder="Your email" autoComplete="email" required />
+          </label>
+          <label>Password
+            <input name="password" type="password" value={data.password} onChange={onChangeHandler} placeholder="Password" autoComplete={isSignUp ? 'new-password' : 'current-password'} minLength={isSignUp ? 8 : undefined} required />
+          </label>
+          <label className="terms">
+            <input type="checkbox" required />
+            <span>By continuing, I agree to the terms of use &amp; privacy policy.</span>
+          </label>
           {error && <p className="form-error" role="alert">{error}</p>}
-          <button className="primary">{busy ? 'Please wait…' : sent ? 'Verify and continue' : 'Send OTP'}</button>
-          {sent ? <>
-            <button type="button" className="text-btn" disabled={wait > 0} onClick={() => send(() => requestOtp(sent))}>
-              {wait ? 'Resend OTP in ' + wait + 's' : 'Resend OTP'}
-            </button>
-            <button type="button" className="text-btn" onClick={() => back(linking)}>Change number</button>
-          </> : <button type="button" className="text-btn" onClick={() => back(!linking)}>
-            {linking ? 'Back to sign in' : 'Link an existing email account'}
-          </button>}
+          <button type="submit" className="primary">
+            {busy ? 'Please wait…' : isSignUp ? 'Create account' : 'Sign in'}
+          </button>
+          {isSignUp ? (
+            <p className="switch-auth">
+              Already have an account?{' '}
+              <button type="button" className="text-btn" onClick={() => switchMode('Sign in')}>Sign in here</button>
+            </p>
+          ) : (
+            <p className="switch-auth">
+              Create a new account?{' '}
+              <button type="button" className="text-btn" onClick={() => switchMode('Sign Up')}>Click here</button>
+            </p>
+          )}
         </fieldset>
       </form>
     </dialog>

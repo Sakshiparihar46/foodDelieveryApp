@@ -14,18 +14,19 @@ import Partners from './pages/partners/Partners'
 
 export default function App() {
   const { user, ready } = useContext(StoreContext)
-  const [login, setLogin] = useState(false)
+  const [authMode, setAuthMode] = useState(null)
   const { pathname } = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
-  const signIn = () => setLogin(true)
+  const signIn = () => setAuthMode('Sign in')
+  const signUp = () => setAuthMode('Sign Up')
   const accountPage = page => {
     if (!ready) return <p className="notice">Loading your account…</p>
     return user ? page : <section className="notice"><button className="primary" onClick={signIn}>Sign in to continue</button></section>
   }
   return (
     <>
-      {login && <LoginPopup close={() => setLogin(false)} />}
-      <Navbar signIn={signIn} />
+      {authMode && <LoginPopup initialState={authMode} close={() => setAuthMode(null)} />}
+      <Navbar signIn={signIn} signUp={signUp} />
       <main className={pathname === '/' ? 'home' : 'wrap inner-page'}>
         <Routes>
           <Route path="/" element={<Home />} />
@@ -38,7 +39,7 @@ export default function App() {
         </Routes>
       </main>
       <CartBar />
-      <Footer />
+      <Footer signUp={signUp} />
     </>
   )
 }
