@@ -1,18 +1,15 @@
-import jwt from 'jsonwebtoken';
+import jwt from 'jsonwebtoken'
+import User from '../models/userModel.js'
 
-const authMiddleware=async(req,res,next)=>{
-    const {token}=req.headers;
-    if(!token){
-        return res.json({success:false,message:"not authorized login first"})
-    }
-    try{
-        const token_decode=jwt.verify(token,process.env.JWT_SECRET);
-        if(!req.body) req.body={};
-        req.body.userId=token_decode.id;
-        next();
-    }catch(error){
-        console.log(error);
-        res.json({success:false,message:"Error"});
-    }
+export default async function authMiddleware(req, res, next) {
+  try {
+    const { id } = jwt.verify(req.headers.token, process.env.JWT_SECRET)
+    req.user = await User.findById(id)
+    if (!req.user) throw new Error('Unknown account')
+    req.body ||= {}
+    req.body.userId = id
+  } catch {
+    return res.status(401).json({ success: false, message: 'Please sign in again.' })
+  }
+  next()
 }
-export default authMiddleware;

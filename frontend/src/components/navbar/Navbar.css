@@ -1,132 +1,31 @@
-.navbar{
-    padding: 20px 0px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+.masthead { color: white; background: var(--orange); position: relative; z-index: 4; }
+.topnav { display: flex; align-items: center; padding-block: 28px; gap: clamp(20px, 3.2vw, 48px); font-size: 15px; font-weight: 750; }
+.brand { display: inline-flex; align-items: center; gap: 9px; margin-right: auto; font: 800 36px/1 var(--display); letter-spacing: -.065em; }
+.brand svg { color: var(--orange); background: white; width: 40px; height: 40px; padding: 8px; border-radius: 14px; transform: rotate(-8deg); }
+.partner-link:hover, .bag:hover { text-decoration: underline; text-underline-offset: 6px; }
+.bag, .sign-button { display: inline-flex; align-items: center; gap: 8px; }
+.bag b { border-radius: 14px; padding: 2px 7px; background: white; color: var(--accent); font-size: 12px; }
+.sign-button { border-radius: 14px; padding: 15px 29px; color: white; background: #211c1b; font-weight: 750; }
+.sign-button:hover { background: #3c302e; }
+.sign-button span { max-width: 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.profile { position: relative; }
+.profile-menu { position: absolute; right: 0; top: calc(100% + 8px); display: grid; padding: 8px; width: 220px; background: white; border-radius: 15px; box-shadow: 0 12px 40px #32120926; color: var(--ink); }
+.profile-menu > * { text-align: left; font-size: 14px; font-weight: 600; padding: 12px; border-radius: 9px; }
+.profile-menu svg { margin-right: 8px; }
+.profile-menu > *:hover { background: #fff2ec; }
+@media(max-width: 700px) {
+  .topnav { font-size: 13px; padding-block: 20px; gap: 16px; }
+  .brand { font-size: 27px; gap: 6px; }
+  .brand svg { width: 31px; height: 31px; padding: 6px; border-radius: 10px; }
+  .bag span, .sign-button span { display: none; }
+  .sign-button { padding: 11px 15px; border-radius: 11px; }
+  .bag { position: relative; }
+  .bag b { position: absolute; top: -10px; right: -8px; font-size: 10px; padding: 1px 5px; }
 }
-
-.navbar  .logo{
-    width:130px;
-
-}
-.navbar-menu{
-    display: flex;
-    list-style: none;
-    gap: 20px;
-    color:#49557e;
-    font-size: 16px;
-}
-.navbar li{
-    cursor: pointer;
-}
-.navbar-right{
-    display: flex;
-    align-items: center;
-    gap:40px;
-}
-.navbar Button{
-    background:transparent;
-    font-size:16px;
-    color:#49557e;
-    border: 1px solid tomato;
-    padding: 10px 30px;
-    border-radius:50px;
-    cursor: pointer;
-    transition:0.3s;
-}
-.navbar button:hover{
-    background-color: #fae5e1;
-}
-.navbar .active{
-    padding-bottom:2px ;
-    border-bottom: 2px solid #49557e;
-}
-.navbar-search-icon{
-    position: relative;
-}
-.navbar-search-icon .dot{
-position: absolute;
-min-width: 10px;
-min-height: 10px;
-background-color: tomato;
-border-radius: 5px;
-top:-8px;
-right: -8px;
-}
-
-.navbar-profile{
-    position:relative;
-}
-.nav-profile-dropdown{
-    position:absolute;
-    display: none;
-    right: 0;
-    z-index: 1;
-}
-
-.navbar-profile:hover .nav-profile-dropdown{
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    background-color: #fff2ef;
-    padding: 12px 25px;
-    border-radius: 4px;
-    border: 1px solid tomato;
-    outline:2px solid white;
-    list-style: none;
-}
-
-.nav-profile-dropdown li{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-}
-.nav-profile-dropdown img{
-    width: 20px;
-}
-.nav-profile-dropdown li:hover{
- color: tomato;
-}
-@media (max-width:1050px){
-    .navbar .logo{
-        width: 140px;
-    }
-    .navbar-menu{
-        gap: 20px;
-        font-size: 17px;
-    }
-    .navbar-right{
-        gap: 30px;
-    }
-    .navbar-right img{
-        width:22px;
-    }
-    .navbar-right button{
-        padding: 8px 25px ;
-    }
-}
-@media (max-width:900px){
-    .navbar .logo{
-        width: 120px;
-    }
-    .navbar-menu{
-        gap: 15px;
-        font-size: 16px;
-    }
-    .navbar-right{
-        gap: 20px;
-    }
-    .navbar-right img{
-        width:20px;
-    }
-    .navbar-right button{
-        padding: 7px 20px ;
-        font-size: 15px;
-    }
-}
-@media (max-width:750px){
-    .navbar-menu{
-        display: none;
-    }
+@media(max-width: 450px) {
+  .brand { font-size: 24px; }
+  .topnav { gap: 12px; font-size: 12px; }
+  .sign-button { padding: 10px 12px; }
+  .partner-link { max-width: 80px; line-height: 1.2; text-align: center; }
+  .brand svg { display: none; }
 }

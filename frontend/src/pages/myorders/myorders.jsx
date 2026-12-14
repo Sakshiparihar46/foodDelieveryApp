@@ -1,7 +1,7 @@
 import React,{useContext,useState,useEffect} from 'react';
 import './myorders.css';
 import {StoreContext} from '../../context/context.jsx'
-import {assets} from "../../assets/assets.js";
+import { Package } from 'lucide-react';
 import axios from 'axios';
 
 
@@ -30,7 +30,7 @@ function MyOrders() {
       {data.map((order,index) =>{
         return (
           <div key={index} className="my-orders-order">
-            <img src={assets.order_icon} alt="" />
+            <Package size={40} color="tomato" />
             <p>{order.items.map((item,index)=>{
               if(index===order.items.length-1){
                 return item.name+"x"+item.quantity

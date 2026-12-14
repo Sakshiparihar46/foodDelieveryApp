@@ -1,9 +1,10 @@
 import express from 'express'
-import { loginUser, registerUser } from '../controllers/userController.js'
+import { authenticate, currentUser } from '../controllers/userController.js'
+import auth from '../middleware/auth.js'
 
-const userRouter = express.Router();
-
-userRouter.post("/register", registerUser);
-userRouter.post("/login", loginUser);
-
-export default userRouter;
+const router = express.Router()
+router.post('/register', authenticate('register'))
+router.post('/login', authenticate('login'))
+router.post('/link-phone', authenticate('link'))
+router.get('/me', auth, currentUser)
+export default router

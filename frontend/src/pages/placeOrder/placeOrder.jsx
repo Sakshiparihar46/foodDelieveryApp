@@ -3,18 +3,18 @@ import './placeorder.css';
 import { StoreContext } from '../../context/context.jsx';
 import axios from "axios";
 const PlaceOrder = () => {
-  const {getTotalcartAmount,token,food_list,cartItems,url}=useContext(StoreContext);
+  const {getTotalcartAmount,token,food_list,cartItems,url,user,address}=useContext(StoreContext);
 
   const [data,setData]=useState({
     firstName:"",
     lastName:"",
     email:"",
-    street:"",
+    street:address,
     state:"",
     city:"",
     pincode:"",
     country:"",
-    phone:"",
+    phone:user?.phone || "",
 
   });
 
@@ -57,7 +57,7 @@ const PlaceOrder = () => {
       <input required name='firstName' onChange={onChangeHandler} value={data.firstName} type="text" placeholder='first name' />
       <input  required name='lastName' onChange={onChangeHandler} value={data.lastName}  type="text" placeholder='last name'/>
     </div>
-    <input  required name='email' onChange={onChangeHandler} value={data.email} type="text"  placeholder='email address' />
+    <input name='email' onChange={onChangeHandler} value={data.email} type="email"  placeholder='email address (optional)' />
     <input  required name='street' onChange={onChangeHandler} value={data.street} type="text" placeholder='Street' />
 
     <div className="multi-fields">

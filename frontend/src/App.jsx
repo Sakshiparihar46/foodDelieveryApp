@@ -1,32 +1,42 @@
-import React,{useState} from 'react'
-import Navbar from './components/navbar/Navbar.jsx';
-import { Route,Routes } from 'react-router-dom';
-import Home from './pages/home/home.jsx'
-import Cart from './pages/cart/cart.jsx'
-import PlaceOrder from './pages/placeOrder/placeOrder.jsx';
-import Footer from './components/Footer/footer.jsx';
-import LoginPopup from './components/LoginPopup/Loginpopup.jsx';
-import Verify from './pages/verify/verify.jsx';
-import MyOrders from './pages/myorders/myorders.jsx';
-function App() {
+import { useContext, useEffect, useState } from 'react'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { StoreContext } from './context/context'
+import Navbar from './components/navbar/Navbar'
+import Home from './pages/home/home'
+import Cart from './pages/cart/cart'
+import PlaceOrder from './pages/placeOrder/placeOrder'
+import Footer from './components/Footer/footer'
+import LoginPopup from './components/LoginPopup/Loginpopup'
+import Verify from './pages/verify/verify'
+import MyOrders from './pages/myorders/myorders'
+import Partners from './pages/partners/Partners'
 
-  const [showLogin,setShowLogin]=useState(false);
+export default function App() {
+  const { user, ready } = useContext(StoreContext)
+  const [login, setLogin] = useState(false)
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const signIn = () => setLogin(true)
+  const accountPage = page => {
+    if (!ready) return <p className="notice">Loading your account…</p>
+    return user ? page : <section className="notice"><button className="primary" onClick={signIn}>Sign in to continue</button></section>
+  }
   return (
     <>
-    {showLogin?<LoginPopup setShowLogin={setShowLogin}/>:<></>}
-    <div className='app'>
-      <Navbar setShowLogin={setShowLogin}/>
-      <Routes>
-      <Route path='/' element={<Home/>}/>
-      <Route path='/cart' element={<Cart/>}/>
-      <Route path='/order' element={<PlaceOrder/>}/>
-      <Route path='/verify' element={<Verify/>}/>
-      <Route path='/myorders' element={<MyOrders/>}/>
-      </Routes>
-    </div>
-    <Footer/>
+      {login && <LoginPopup close={() => setLogin(false)} />}
+      <Navbar signIn={signIn} />
+      <main className={pathname === '/' ? 'home' : 'wrap inner-page'}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/order" element={accountPage(<PlaceOrder />)} />
+          <Route path="/verify" element={<Verify />} />
+          <Route path="/myorders" element={accountPage(<MyOrders />)} />
+          <Route path="/partner" element={<Partners />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+      <Footer />
     </>
   )
 }
-
-export default App;

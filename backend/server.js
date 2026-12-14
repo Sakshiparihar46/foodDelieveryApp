@@ -7,6 +7,7 @@ dotenv.config();
 import userRouter from './Routes/userRoute.js';
 import cartRouter from './Routes/cartRoute.js';
 import orderRouter from './Routes/orderRoute.js';
+import { ensureUserIndexes } from './models/userModel.js';
 
 
 const app=express();
@@ -29,6 +30,7 @@ app.use(cors({
 
 //db connection
 await connectDB();
+await ensureUserIndexes();
 
 //api endpoints
 app.use("/api/food",foodRouter);
