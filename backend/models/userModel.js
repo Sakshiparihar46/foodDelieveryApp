@@ -9,9 +9,9 @@ const userSchema = new mongoose.Schema({
 }, { minimize: false })
 
 // Legacy accounts retain their email. Phone-only accounts can omit it.
+// Non-unique so legacy/shared databases with duplicate emails can still build the index.
 userSchema.index({ email: 1 }, {
-  name: 'unique_existing_email',
-  unique: true,
+  name: 'existing_email',
   partialFilterExpression: { email: { $type: 'string' } },
 })
 
@@ -19,14 +19,19 @@ const User = mongoose.models.user || mongoose.model('user', userSchema)
 export default User
 
 export async function ensureUserIndexes() {
-  await User.createIndexes()
-  const indexes = await User.collection.indexes()
-  const legacy = indexes.find(index => index.name === 'email_1' && index.unique && !index.partialFilterExpression)
-  if (legacy) {
-    try {
-      await User.collection.dropIndex(legacy.name)
-    } catch (error) {
-      if (error.codeName !== 'IndexNotFound') throw error
+  try {
+    const indexes = await User.collection.indexes()
+    for (const index of indexes) {
+      if ((index.name === 'email_1' || index.name === 'unique_existing_email') && index.unique) {
+        try {
+          await User.collection.dropIndex(index.name)
+        } catch (error) {
+          if (error.codeName !== 'IndexNotFound') throw error
+        }
+      }
     }
+  } catch (error) {
+    if (error.codeName !== 'NamespaceNotFound') throw error
   }
+  await User.createIndexes()
 }

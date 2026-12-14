@@ -42,8 +42,15 @@ async function signIn(res, user, guestCart) {
 // An old email account proves ownership once with its password before taking a number.
 async function accountToLink(email, password) {
   if (typeof email !== 'string' || typeof password !== 'string' || !email.trim()) return null
-  const user = await User.findOne({ email: email.trim(), phone: { $exists: false } }).select('+password')
-  return user?.password && await bcrypt.compare(password, user.password) ? user : null
+  const users = await User.find({
+    email: email.trim(),
+    phone: { $exists: false },
+    password: { $exists: true },
+  }).select('+password')
+  for (const user of users) {
+    if (user.password && await bcrypt.compare(password, user.password)) return user
+  }
+  return null
 }
 
 export async function requestOtp(req, res) {
