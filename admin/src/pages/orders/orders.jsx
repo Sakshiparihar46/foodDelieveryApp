@@ -3,18 +3,25 @@ import './orders.css'
 import axios from 'axios';
 import {toast} from 'react-toastify'
 import {assets} from '../../assets/assets.js'
+import { formatPrice } from '../../utils/price.js'
 function Orders({url}) {
   const [orders,setOrders]=useState([]);
 
-      const fetchAllOrders=async()=>{
-        const response=await axios.get(url+"/api/order/list");
-        if(response.data.success){
-          setOrders(response.data.data);
-          console.log(response.data.data);
-        }else{
-          toast.error("error");
-        }
-      }
+  const [refresh, setRefresh] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    axios.get(url + "/api/order/list")
+      .then(({ data }) => {
+        if (!active) return;
+        if (data.success) setOrders(data.data);
+        else toast.error("Could not load orders");
+      })
+      .catch(() => {
+        if (active) toast.error("Could not load orders");
+      });
+    return () => { active = false; };
+  }, [url, refresh]);
 
       const statusHandler=async(event,orderId)=>{
        const response=await axios.post(url+"/api/order/status",{
@@ -22,13 +29,10 @@ function Orders({url}) {
         status:event.target.value
        })
        if(response.data.success){
-        await fetchAllOrders();
+        setRefresh(value => value + 1);
        }
       }
 
-      useEffect(()=>{
-        fetchAllOrders();
-      },[])
   return (
     <div className="order add">
       <h3>
@@ -60,7 +64,7 @@ function Orders({url}) {
               </p>
             </div>
             <p>Items:{order.items.length}</p>
-            <p>${order.amount}</p>
+            <p>{formatPrice(order.amount)}</p>
             <select onChange={(event)=>statusHandler(event,order._id)}  value={order.status}>
               <option value="Food Processing">Food Processing</option>
               <option value="Out for Delievery">Out for Delievery</option>

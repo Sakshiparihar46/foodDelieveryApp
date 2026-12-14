@@ -7,7 +7,7 @@ const stripe =new Stripe(process.env.STRIPE_SECRET_KEY);
 
 //placing user Order 
 const placeOrder=async (req,res)=>{
-    const frontend_url="https://food-delievery-app-cmfj.vercel.app";
+    const frontend_url = process.env.FRONTEND_URL || "https://food-delievery-app-cmfj.vercel.app";
     try{
         const newOrder=new orderModel({
             userId:req.body.userId,
@@ -24,7 +24,7 @@ const placeOrder=async (req,res)=>{
                 product_data:{
                     name:item.name
                 },
-                unit_amount:item.price*100*80
+                unit_amount:Math.round(item.price*100)
             },
             quantity:item.quantity
         }))
@@ -35,7 +35,7 @@ const placeOrder=async (req,res)=>{
                 product_data:{
                     name:"Delievery charges"
                 },
-                unit_amount:2*100*80
+                unit_amount:20*100
             },
             quantity:1
         })

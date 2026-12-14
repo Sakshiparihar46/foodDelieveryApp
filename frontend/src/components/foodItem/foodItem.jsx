@@ -1,31 +1,26 @@
-import React, { useContext } from 'react'
-import { assets } from '../../assets/assets';
+import { useContext } from 'react'
+import { Minus, Plus } from 'lucide-react'
+import { StoreContext } from '../../context/context'
 import './foodItem.css'
-import { StoreContext } from '../../context/context';
-function FoodItem({id,name,price,description,image}){
-  const {cartItems,addToCart,removeFromCart,url}=useContext(StoreContext);
-  return (
-    <div className='food-item'>
-      <div className="food-item-img-container">
-        <img className="food-item-image"src={image} alt="" />
-        {!cartItems[id]
-            ?<img className='add' onClick={()=>addToCart(id)} src={assets.add_icon_white} alt=''></img>
-            :<div className='food-item-counter'>
-              <img onClick={()=>removeFromCart(id)} src={assets.remove_icon_red} alt="" />
-              <p>{cartItems[id]}</p>
-              <img onClick={()=>addToCart(id)} src={assets.add_icon_green} alt="" />
-            </div>
-            } </div>
-      <div className='food-item-info'>
-        <div className="food-item-name-rating">
-            <p>{name}</p>
-            <img src={assets.rating_starts} alt="" />
-        </div>
-        <p className="food-item-desc">{description}</p>
-        <p className="food-item-price">${price}</p>
+import { formatPrice } from '../../utils'
+
+export default function FoodItem({ item }) {
+  const { cartItems, addToCart, removeFromCart } = useContext(StoreContext)
+  const { _id, name, description, image, price, restaurantName } = item
+  const qty = cartItems[_id] || 0
+  return <article className="dish">
+    <div className="dish-photo">
+      <img src={image} alt={name} loading="lazy" />
+      <div className="quantity">
+        {qty > 0 && <>
+          <button type="button" className="remove" aria-label={'Remove ' + name} onClick={() => removeFromCart(_id)}><Minus size={17}/></button>
+          <span>{qty}</span>
+        </>}
+        <button type="button" className="add-one" aria-label={'Add ' + name} onClick={() => addToCart(_id)}>{!qty && 'Add'}<Plus size={17}/></button>
       </div>
     </div>
-  )
+    <div className="row"><h3>{name}</h3><b>{formatPrice(price)}</b></div>
+    <p className="dish-desc">{description}</p>
+    <p>{restaurantName || 'Tomato Kitchen'}</p>
+  </article>
 }
-
-export default FoodItem;

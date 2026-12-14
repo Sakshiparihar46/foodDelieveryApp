@@ -1,14 +1,8 @@
-.food-display{
-    margin-top:30px;
-}
-.food-display h2{
-    font-size: max(2vw,24px);
-    font-weight: 550;
-}
-.food-display-list{
-    display: grid;
-    grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
-    margin-top: 30px;
-    gap: 30px;
-    row-gap: 30px;
+.food-display { padding: 36px 0 80px; scroll-margin-top: 92px; }
+.food-display-list { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 34px 22px; margin-top: 26px; }
+.food-display select { background: white; border-radius: 12px; border: 1px solid #ddd5d1; padding: 9px 12px; font-size: 14px; font-weight: 650; max-width: 150px; }
+@media(max-width: 980px) { .food-display-list { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media(max-width: 680px) {
+  .food-display-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 13px; }
+  .food-display select { max-width: 104px; }
 }

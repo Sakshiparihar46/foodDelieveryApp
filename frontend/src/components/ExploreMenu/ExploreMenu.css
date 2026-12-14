@@ -1,55 +1,17 @@
-.explore-menu{
-    display: flex;
-    flex-direction:column;
-    gap: 20px;
-}
-
-.explore-menu h1{
-    color:#262626;
-    font-weight: 500;
-}
-.explore-menu-text{
-    max-width: 60%;
-    columns: #808080;
-}
-.explore-menu-list{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
-    text-align: center;
-    margin:20px 0px;
-    overflow-x: scroll;
-}
-.explore-menu-list::-webkit-scrollbar{
-    display: none;
-}
-.explore-menu-list-item img{
-   width: 7.5vw;
-   min-height: 80px;
-   cursor: pointer;
-   border-radius: 50%;
-   transition: 0.5s; 
-}
-.explore-menu-list-item p{
-    margin-top: 10px;
-    color: #747474;
-    font-size: max(1.2vw,16px);
-    cursor: pointer;
-}
-.explore-menu hr{
-    margin: 10px 0px;
-    height: 2px;
-    background-color:#e2e2e2;
-    border: none;
-}
-.explore-menu-list-item .active{
-    border: 4px solid tomato;
-    padding: 2px;
-}
-@media(max-width:1050px){
-    .explore-menu-text{
-        max-width: 100%;
-        font-size: 14px;
-    }
+.explore { padding: clamp(34px, 3.3vw, 56px) 0 35px; border-bottom: 1px solid var(--line); }
+.categories { margin-top: 25px; display: flex; gap: 23px; justify-content: space-between; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; }
+.categories button { flex: 0 0 clamp(100px, 8.3vw, 126px); display: grid; justify-items: center; gap: 11px; font-size: 16px; font-weight: 650; scroll-snap-align: start; padding: 4px 0; }
+.categories img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 3px solid transparent; transition: transform .2s; }
+.categories button:hover img { transform: translateY(-4px); }
+.categories button[aria-pressed=true] { color: var(--accent); }
+.categories button[aria-pressed=true] img { border-color: var(--orange); padding: 3px; }
+.categories button:focus-visible { outline-offset: -3px; }
+.arrows { display: none; gap: 8px; }
+.arrows button { background: #f4f1ee; border-radius: 50%; width: 34px; height: 34px; }
+@media(max-width: 1140px) { .arrows { display: flex; } }
+@media(max-width: 700px) {
+  .categories { gap: 14px; margin-top: 16px; }
+  .categories button { flex-basis: 82px; font-size: 14px; }
+  .explore { padding-block: 28px; }
+  .explore h2 { font-size: 23px; }
 }

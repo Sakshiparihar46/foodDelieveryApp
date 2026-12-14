@@ -2,19 +2,20 @@ import React,{useContext, useState} from 'react';
 import './placeorder.css';
 import { StoreContext } from '../../context/context.jsx';
 import axios from "axios";
+import { formatPrice, DELIVERY_FEE } from '../../utils'
 const PlaceOrder = () => {
-  const {getTotalcartAmount,token,food_list,cartItems,url}=useContext(StoreContext);
+  const {getTotalcartAmount,token,food_list,cartItems,url,user,address}=useContext(StoreContext);
 
   const [data,setData]=useState({
     firstName:"",
     lastName:"",
     email:"",
-    street:"",
+    street:address,
     state:"",
     city:"",
     pincode:"",
     country:"",
-    phone:"",
+    phone:user?.phone || "",
 
   });
 
@@ -31,7 +32,7 @@ const PlaceOrder = () => {
    let orderData={
     address:data,
     items:orderItems,
-    amount:getTotalcartAmount()===0?0:getTotalcartAmount()+2,
+    amount:getTotalcartAmount()===0?0:getTotalcartAmount()+DELIVERY_FEE,
    }
    let response=await axios.post(url+"/api/order/place",orderData,{headers:{token}});
    if(response.data.success){
@@ -57,7 +58,7 @@ const PlaceOrder = () => {
       <input required name='firstName' onChange={onChangeHandler} value={data.firstName} type="text" placeholder='first name' />
       <input  required name='lastName' onChange={onChangeHandler} value={data.lastName}  type="text" placeholder='last name'/>
     </div>
-    <input  required name='email' onChange={onChangeHandler} value={data.email} type="text"  placeholder='email address' />
+    <input name='email' onChange={onChangeHandler} value={data.email} type="email"  placeholder='email address (optional)' />
     <input  required name='street' onChange={onChangeHandler} value={data.street} type="text" placeholder='Street' />
 
     <div className="multi-fields">
@@ -76,17 +77,17 @@ const PlaceOrder = () => {
             <div>
                 <div className="cart-total-details">
                 <p>SubTotal</p>
-                <p>${getTotalcartAmount()}</p>
+                <p>{formatPrice(getTotalcartAmount())}</p>
             </div>
                 <hr />
              <div className="cart-total-details">
                 <p>Delivery Fee</p>
-                <p>${getTotalcartAmount()===0?0:2}</p>
+                <p>{formatPrice(getTotalcartAmount()===0?0:DELIVERY_FEE)}</p>
             </div>
                 <hr />
             <div className="cart-total-details">
                 <b>Total</b>
-                <p>${getTotalcartAmount()===0?0:getTotalcartAmount()+2}</p>
+                <p>{formatPrice(getTotalcartAmount()===0?0:getTotalcartAmount()+DELIVERY_FEE)}</p>
             </div>
         </div>
             <button type='submit'>PROCEED TO PAYMENT</button>
