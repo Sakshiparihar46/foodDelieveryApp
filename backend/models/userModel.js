@@ -4,7 +4,7 @@ const userSchema = new mongoose.Schema({
   name: { type: String, required: true, trim: true },
   phone: { type: String, unique: true, sparse: true },
   email: String,
-  password: { type: String, required: true, select: false },
+  password: { type: String, select: false }, // only old email accounts have one
   cartData: { type: Object, default: {} },
 }, { minimize: false })
 

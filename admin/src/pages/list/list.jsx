@@ -2,6 +2,7 @@ import React,{useEffect, useState} from 'react'
 import './list.css'
 import axios from 'axios'
 import { toast } from 'react-toastify';
+import { formatPrice } from '../../utils/price.js'
 function List({url}) {
   const [list,setList]=useState([]);
   const [refresh, setRefresh] = useState(0);
@@ -46,7 +47,7 @@ function List({url}) {
           <img src={item.image?.startsWith('http') ? item.image : `${url}/images/${item.image}`} alt="" />
           <p>{item.name}</p>
           <p>{item.category}</p>
-          <p>${item.price}</p>
+          <p>{formatPrice(item.price)}</p>
           <p className='cursor' onClick={()=>removeFood(item._id)}>X</p>
         </div>
       )

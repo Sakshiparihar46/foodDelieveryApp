@@ -3,6 +3,7 @@ import './myorders.css';
 import {StoreContext} from '../../context/context.jsx'
 import { Package } from 'lucide-react';
 import axios from 'axios';
+import { formatPrice } from '../../utils'
 
 
 function MyOrders() {
@@ -38,7 +39,7 @@ function MyOrders() {
                  return item.name+"x"+item.quantity+","
               }
             })}</p>
-            <p>${order.amount}.00</p>
+            <p>{formatPrice(order.amount)}</p>
             <p>Items:{order.items.length}</p>
             <p><span>&#x25cf;</span><b> {order.status}</b></p>
             <button onClick={() => setRefresh(value => value + 1)}>

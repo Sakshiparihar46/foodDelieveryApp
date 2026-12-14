@@ -1,13 +1,22 @@
+import { createHmac, randomInt, timingSafeEqual } from 'node:crypto'
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 import User from '../models/userModel.js'
+import Otp from '../models/otpModel.js'
 import Food from '../models/foodModel.js'
+import { sendOtp, smsReady } from '../config/sms.js'
+
+const OTP_LIFETIME = 5 * 60 * 1000
+const RESEND_AFTER = 30 * 1000
+const MAX_ATTEMPTS = 5
 
 function mobileNumber(input) {
   if (typeof input !== 'string') return null
   const digits = input.replace(/[\s()-]/g, '').replace(/^(?:\+?91|0)(?=\d{10}$)/, '')
   return /^[6-9]\d{9}$/.test(digits) ? '+91' + digits : null
 }
+
+const hash = (phone, code) => createHmac('sha256', process.env.JWT_SECRET).update(phone + ':' + code).digest('hex')
 
 function profile(user) {
   return { name: user.name, phone: user.phone }
@@ -30,40 +39,75 @@ async function signIn(res, user, guestCart) {
   res.json({ success: true, token, user: profile(user), cartData: user.cartData })
 }
 
-export function authenticate(mode) {
-  return async (req, res) => {
-    const { password, email, name, guestCart } = req.body || {}
-    const phone = mobileNumber(req.body?.phone)
-    if (!phone) return res.status(400).json({ message: 'Enter a valid 10-digit Indian mobile number.' })
-    if (typeof password !== 'string' || password.length < 8) {
-      return res.status(400).json({ message: 'Enter a password with at least 8 characters.' })
+// An old email account proves ownership once with its password before taking a number.
+async function accountToLink(email, password) {
+  if (typeof email !== 'string' || typeof password !== 'string' || !email.trim()) return null
+  const user = await User.findOne({ email: email.trim(), phone: { $exists: false } }).select('+password')
+  return user?.password && await bcrypt.compare(password, user.password) ? user : null
+}
+
+export async function requestOtp(req, res) {
+  const { email, password } = req.body || {}
+  const phone = mobileNumber(req.body?.phone)
+  if (!phone) return res.status(400).json({ message: 'Enter a valid 10-digit Indian mobile number.' })
+  if (!smsReady()) return res.status(503).json({ message: 'OTP sending is not set up on this server.' })
+  try {
+    const existing = await User.exists({ phone })
+    let linkUserId = null
+    if (email !== undefined) {
+      const account = await accountToLink(email, password)
+      if (!account) return res.status(401).json({ message: 'Check your old email and password.' })
+      if (existing) return res.status(409).json({ message: 'This number is already registered. Sign in instead.' })
+      linkUserId = account.id
     }
-    try {
-      let user
-      if (mode === 'register') {
-        if (typeof name !== 'string' || !name.trim() || name.length > 80) {
-          return res.status(400).json({ message: 'Enter your name.' })
-        }
-        user = await User.create({ name, phone, password: await bcrypt.hash(password, 10) })
-      } else {
-        const link = mode === 'link'
-        if (link && (typeof email !== 'string' || !email.trim())) {
-          return res.status(400).json({ message: 'Enter your previous email address.' })
-        }
-        const query = link ? { email: email.trim(), phone: { $exists: false } } : { phone }
-        user = await User.findOne(query).select('+password')
-        if (!user || !(await bcrypt.compare(password, user.password))) {
-          return res.status(401).json({ message: link ? 'Check your old login details or sign in with your linked phone.' : 'Check your mobile number and password.' })
-        }
-        if (link) {
-          user = await User.findOneAndUpdate({ _id: user.id, ...query }, { phone }, { returnDocument: 'after' })
-          if (!user) return res.status(409).json({ message: 'This account already has a number.' })
-        }
-      }
-      await signIn(res, user, guestCart)
-    } catch (error) {
-      if (error.code === 11000) return res.status(409).json({ message: 'This number is already registered. Sign in instead.' })
-      res.status(500).json({ message: 'Could not complete sign-in. Please try again.' })
+    const now = Date.now()
+    const code = String(randomInt(1000000)).padStart(6, '0')
+    // The filter skips a code sent moments ago, so the upsert then hits the unique phone index.
+    await Otp.findOneAndUpdate(
+      { phone, sentAt: { $lte: new Date(now - RESEND_AFTER) } },
+      { codeHash: hash(phone, code), sentAt: new Date(now), expiresAt: new Date(now + OTP_LIFETIME), attempts: 0, linkUserId },
+      { upsert: true }
+    )
+    await sendOtp(phone, code)
+    res.json({ success: true, isNewUser: !existing && !linkUserId })
+  } catch (error) {
+    if (error.code === 11000) return res.status(429).json({ message: 'Please wait 30 seconds before asking for another OTP.' })
+    res.status(500).json({ message: 'Could not send the OTP. Please try again.' })
+  }
+}
+
+export async function verifyOtp(req, res) {
+  const { code, name, guestCart } = req.body || {}
+  const phone = mobileNumber(req.body?.phone)
+  if (!phone || typeof code !== 'string' || !/^\d{6}$/.test(code)) {
+    return res.status(400).json({ message: 'Enter the 6-digit OTP.' })
+  }
+  try {
+    const otp = await Otp.findOneAndUpdate(
+      { phone, expiresAt: { $gt: new Date() }, attempts: { $lt: MAX_ATTEMPTS } },
+      { $inc: { attempts: 1 } },
+      { returnDocument: 'after' }
+    )
+    if (!otp) return res.status(401).json({ message: 'This OTP has expired. Ask for a new one.' })
+    if (!timingSafeEqual(Buffer.from(otp.codeHash), Buffer.from(hash(phone, code)))) {
+      return res.status(401).json({ message: 'Wrong OTP. Please check and try again.' })
     }
+    let user = otp.linkUserId ? null : await User.findOne({ phone })
+    if (!user && !otp.linkUserId && (typeof name !== 'string' || !name.trim() || name.length > 80)) {
+      return res.status(400).json({ message: 'Enter your name.' })
+    }
+    // Deleting first means one code can sign in only once.
+    const used = await Otp.deleteOne({ _id: otp._id, codeHash: otp.codeHash })
+    if (!used.deletedCount) return res.status(401).json({ message: 'This OTP has already been used.' })
+    if (otp.linkUserId) {
+      user = await User.findOneAndUpdate({ _id: otp.linkUserId, phone: { $exists: false } }, { phone }, { returnDocument: 'after' })
+      if (!user) return res.status(409).json({ message: 'This account already has a number.' })
+    } else if (!user) {
+      user = await User.create({ name, phone })
+    }
+    await signIn(res, user, guestCart)
+  } catch (error) {
+    if (error.code === 11000) return res.status(409).json({ message: 'This number is already registered. Sign in instead.' })
+    res.status(500).json({ message: 'Could not complete sign-in. Please try again.' })
   }
 }

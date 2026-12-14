@@ -2,6 +2,7 @@ import { useContext } from 'react'
 import { Minus, Plus } from 'lucide-react'
 import { StoreContext } from '../../context/context'
 import './foodItem.css'
+import { formatPrice } from '../../utils'
 
 export default function FoodItem({ item }) {
   const { cartItems, addToCart, removeFromCart } = useContext(StoreContext)
@@ -18,7 +19,7 @@ export default function FoodItem({ item }) {
         <button type="button" className="add-one" aria-label={'Add ' + name} onClick={() => addToCart(_id)}>{!qty && 'Add'}<Plus size={17}/></button>
       </div>
     </div>
-    <div className="row"><h3>{name}</h3><b>${price}</b></div>
+    <div className="row"><h3>{name}</h3><b>{formatPrice(price)}</b></div>
     <p className="dish-desc">{description}</p>
     <p>{restaurantName || 'Tomato Kitchen'}</p>
   </article>

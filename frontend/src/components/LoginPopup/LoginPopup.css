@@ -10,3 +10,5 @@
 .input-group button { color: var(--muted); }
 .stack label.terms { display: flex; align-items: flex-start; gap: 10px; font-weight: 500; }
 .stack .terms input { width: auto; margin-top: 3px; }
+.stack input.otp { letter-spacing: .4em; font-size: 20px; }
+.text-btn:disabled { cursor: default; text-decoration: none; }
